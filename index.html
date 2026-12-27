@@ -193,7 +193,7 @@ footer{flex-wrap:wrap;font-size:8px}footer span:last-child{width:100%}
 <div class="visitor-count">
 <div class="visitor-count-top"><span>THE PRICE / VISITORS</span><b>LIVE COUNTER</b></div>
 <div class="visitor-number" id="visitor-total" aria-live="polite">— — —</div>
-<div class="visitor-caption">People who stopped by this page</div>
+<div class="visitor-caption">VISITS RECORDED / EVERY VISIT ADDS TO THE TOTAL</div>
 <div class="visitor-counter-api" id="visitor-counter-api" aria-hidden="true"></div>
 </div>
 </section>
@@ -218,10 +218,10 @@ footer{flex-wrap:wrap;font-size:8px}footer span:last-child{width:100%}
 (async()=>{
  const display=document.getElementById('visitor-total');
  try{
-  const response=await fetch('https://api.counterapi.dev/v1/ssn31-the-price/visits/up');
+  const response=await fetch('https://counterapi.com/api/ssn31.github.io/view/visits',{cache:'no-store'});
   if(!response.ok) throw new Error('Counter unavailable');
   const data=await response.json();
-  const total=Number(data.count ?? data.value);
+  const total=Number(data.value);
   if(!Number.isFinite(total)) throw new Error('Invalid counter response');
   display.textContent=total.toLocaleString();
  }catch(error){
